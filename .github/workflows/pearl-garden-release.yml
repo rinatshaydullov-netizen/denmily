@@ -1,0 +1,17 @@
+name: Publish Pearl Garden unified resource pack
+on:
+  push:
+    paths: ['pearl-garden-release/**', '.github/workflows/pearl-garden-release.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 pearl-garden-release/build.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view pearl-garden-2026-12-09 >/dev/null 2>&1 || gh release create pearl-garden-2026-12-09 --title "DENMILY — единый ресурспак с Жемчужным течением" --notes "Действующий общий ресурспак DENMILY с отделкой и звуками сада."
+          gh release upload pearl-garden-2026-12-09 DENMILY_resource_pack_26_2_PearlGarden_v1.2.2.zip RESOURCE_PACK_SHA1.txt
