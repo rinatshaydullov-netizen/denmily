@@ -9,9 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m pip install Pillow
       - run: python3 pearl-garden-release/build.py
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view pearl-garden-2026-12-09 >/dev/null 2>&1 || gh release create pearl-garden-2026-12-09 --title "DENMILY — единый ресурспак с Жемчужным течением" --notes "Действующий общий ресурспак DENMILY с отделкой и звуками сада."
-          gh release upload pearl-garden-2026-12-09 DENMILY_resource_pack_PearlGarden_v1.2.4.zip RESOURCE_PACK_SHA1_v1.2.4.txt
+          gh release upload pearl-garden-2026-12-09 DENMILY_resource_pack_PearlGarden_v1.2.5.zip RESOURCE_PACK_SHA1_v1.2.5.txt
