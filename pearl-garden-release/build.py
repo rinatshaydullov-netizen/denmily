@@ -21,7 +21,25 @@ opal=json.loads(entries[prefix+'assets/minecraft/atlases/armor_trims.json'])
 atlas['sources'].extend(s for s in opal['sources'] if any('denmily_opal:' in t for t in s.get('textures',[])))
 entries['denmily_opal_26_3/assets/minecraft/atlases/armor_trims.json']=json.dumps(atlas).encode()
 entries['pack.mcmeta']=json.dumps(meta).encode()
-out=pathlib.Path('DENMILY_resource_pack_PearlGarden_v1.2.3.zip')
+# Use an explicit source palette matching our eight grayscale values.
+import struct,zlib
+def png_palette():
+    row=b'\\x00'+b''.join(bytes([v,v,v,255]) for v in [224,192,160,128,96,64,32,0])
+    def chunk(t,d):return struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
+    return b'\\x89PNG\\r\\n\\x1a\\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',8,1,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(row))+chunk(b'IEND',b'')
+for overlay in ['denmily_opal_26_2','denmily_opal_26_3']:
+    entries[overlay+'/assets/denmily_opal/textures/trims/color_palettes/source.png']=png_palette()
+    path=overlay+'/assets/minecraft/atlases/armor_trims.json'
+    atlas=json.loads(entries[path])
+    for source in atlas['sources']:
+        if any('denmily_opal:' in t for t in source.get('textures',[])):
+            source['palette_key']='denmily_opal:trims/color_palettes/source'
+    entries[path]=json.dumps(atlas).encode()
+    path=overlay+'/assets/denmily_opal/lang/ru_ru.json'
+    lang=json.loads(entries[path])
+    lang['trim_pattern.denmily_opal.pearl_lake']='Перламутр'
+    entries[path]=json.dumps(lang,ensure_ascii=False).encode()
+out=pathlib.Path('DENMILY_resource_pack_PearlGarden_v1.2.4.zip')
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for n,payload in entries.items():z.writestr(n,payload)
 with zipfile.ZipFile(out) as z:assert z.testzip() is None
