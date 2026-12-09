@@ -44,5 +44,5 @@ with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for n,payload in entries.items():z.writestr(n,payload)
 with zipfile.ZipFile(out) as z:assert z.testzip() is None
 sha=hashlib.sha1(out.read_bytes()).hexdigest()
-pathlib.Path('RESOURCE_PACK_SHA1_v1.2.3.txt').write_text(sha+'  '+out.name+'\n')
+pathlib.Path('RESOURCE_PACK_SHA1_v1.2.4.txt').write_text(sha+'  '+out.name+'\n')
 print(sha)
