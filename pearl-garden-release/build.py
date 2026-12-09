@@ -37,12 +37,30 @@ for overlay in ['denmily_opal_26_2','denmily_opal_26_3']:
     entries[path]=json.dumps(atlas).encode()
     path=overlay+'/assets/denmily_opal/lang/ru_ru.json'
     lang=json.loads(entries[path])
-    lang['trim_pattern.denmily_opal.pearl_lake']='Перламутр'
+    lang['trim_pattern.denmily_opal.pearl_lake']='Перламуткр'
     entries[path]=json.dumps(lang,ensure_ascii=False).encode()
-out=pathlib.Path('DENMILY_resource_pack_PearlGarden_v1.2.4.zip')
+# Bake the exact preview colors and register explicit sprites.
+from PIL import Image
+colors=[(255,242,250,255),(245,183,221,255),(218,164,244,255),(177,174,245,255),(139,199,250,255),(128,226,214,255),(190,235,181,255),(255,222,169,255)]
+mapping=dict(zip([224,192,160,128,96,64,32,0],colors))
+for overlay in ['denmily_opal_26_2','denmily_opal_26_3']:
+    path=overlay+'/assets/minecraft/atlases/armor_trims.json'
+    atlas=json.loads(entries[path])
+    atlas['sources']=[s for s in atlas['sources'] if not any('denmily_opal:' in t for t in s.get('textures',[]))]
+    for kind in ['humanoid','humanoid_leggings']:
+        resource='denmily_opal:trims/entity/'+kind+'/pearl_lake'
+        name=overlay+'/assets/denmily_opal/textures/trims/entity/'+kind+'/pearl_lake.png'
+        image=Image.open(io.BytesIO(entries[name])).convert('RGBA')
+        image.putdata([mapping.get(px[0],px) if px[3] else px for px in image.getdata()])
+        buffer=io.BytesIO();image.save(buffer,format='PNG')
+        for suffix in ['', '_milik']:
+            entries[name.replace('.png',suffix+'.png')]=buffer.getvalue()
+            atlas['sources'].append({'type':'minecraft:single','resource':resource+suffix,'sprite':resource+suffix})
+    entries[path]=json.dumps(atlas).encode()
+out=pathlib.Path('DENMILY_resource_pack_PearlGarden_v1.2.5.zip')
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for n,payload in entries.items():z.writestr(n,payload)
 with zipfile.ZipFile(out) as z:assert z.testzip() is None
 sha=hashlib.sha1(out.read_bytes()).hexdigest()
-pathlib.Path('RESOURCE_PACK_SHA1_v1.2.4.txt').write_text(sha+'  '+out.name+'\n')
+pathlib.Path('RESOURCE_PACK_SHA1_v1.2.5.txt').write_text(sha+'  '+out.name+'\n')
 print(sha)
