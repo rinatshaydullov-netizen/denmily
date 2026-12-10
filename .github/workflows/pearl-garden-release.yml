@@ -15,4 +15,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view pearl-garden-2026-12-09 >/dev/null 2>&1 || gh release create pearl-garden-2026-12-09 --title "DENMILY — единый ресурспак с Жемчужным течением" --notes "Действующий общий ресурспак DENMILY с отделкой и звуками сада."
-          gh release upload pearl-garden-2026-12-09 DENMILY_resource_pack_PearlGarden_v1.2.8.zip RESOURCE_PACK_SHA1_v1.2.8.txt
+          gh release upload pearl-garden-2026-12-09 DENMILY_resource_pack_PearlGarden_v1.2.9.zip RESOURCE_PACK_SHA1_v1.2.9.txt
