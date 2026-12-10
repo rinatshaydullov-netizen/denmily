@@ -18,9 +18,14 @@ for overlay in ['denmily_opal_26_2','denmily_opal_26_3']:
     files[atlaspath]=json.dumps(atlas).encode()
 for n,b in before.items():
     if '/textures/' in n:assert files[n]==b,'Existing texture modified: '+n
-out=pathlib.Path('DENMILY_resource_pack_PearlGarden_v1.2.6.zip')
+
+files['assets/denmily_opal/textures/item/pearl_elytra.png']=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABN0lEQVR4nGNgGGjAiC6wbvHq/zB2+6QuMF2ZVwaXD4oNRdHDCGOsqJwK1ijIw8/Ayc7B8OztSxSDpYTFGb7//MHw/stHMD+iPRuslxGmGaaRk40DrCBrcSPD6dOn4fLKkvJg8e+/fsANAhnCBLMBpJmJkYnh5+9fOP0LkgOpAant3bMALMYCIp5+E2T4yyEGFvj3/x+GRpD873c8YDbIAGTABGN8//kVrjmmTBbDEJgYSA1ILQywgIirQiwMAiK8DL9+fgcLnp71EEUzSD5/1kOGf3x/wXw2dl5MF/z49hkiwMSMMwxgch/ePEM1YF59GCPIgH9//0Cc+Q9iEwxc3tINFwOpAfFhMcSErOid1EuGiWnyDG/En2LYDhIDyYHU4ASmpqb/I5Yu+A+iSZFDUYRPASH5gQEAJDeNYxQ8xlMAAAAASUVORK5CYII=')
+files['assets/denmily_opal/models/item/pearl_elytra.json']=json.dumps({'parent':'minecraft:item/generated','textures':{'layer0':'denmily_opal:item/pearl_elytra'}}).encode()
+files['assets/denmily_opal/items/pearl_elytra.json']=json.dumps({'model':{'type':'minecraft:model','model':'denmily_opal:item/pearl_elytra'}}).encode()
+
+out=pathlib.Path('DENMILY_resource_pack_PearlGarden_v1.2.7.zip')
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for n,b in files.items():z.writestr(n,b)
 sha=hashlib.sha1(out.read_bytes()).hexdigest()
-pathlib.Path('RESOURCE_PACK_SHA1_v1.2.6.txt').write_text(sha+'  '+out.name+'\n')
+pathlib.Path('RESOURCE_PACK_SHA1_v1.2.7.txt').write_text(sha+'  '+out.name+'\n')
 print(sha)
