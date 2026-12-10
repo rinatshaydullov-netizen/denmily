@@ -28,9 +28,13 @@ for name,data in icons.items():
     files['assets/denmily_opal/textures/item/pearl_'+name+'.png']=base64.b64decode(data)
     files['assets/denmily_opal/models/item/pearl_'+name+'.json']=json.dumps({'parent':'minecraft:item/generated','textures':{'layer0':'denmily_opal:item/pearl_'+name}}).encode()
     files['assets/denmily_opal/items/pearl_'+name+'.json']=json.dumps({'model':{'type':'minecraft:model','model':'denmily_opal:item/pearl_'+name}}).encode()
-out=pathlib.Path('DENMILY_resource_pack_PearlGarden_v1.2.8.zip')
+meta=json.loads(files['pack.mcmeta'])
+for entry in meta['overlays']['entries']:
+    if entry['directory']=='denmily_opal_26_2':entry['min_format']=[75,0]
+files['pack.mcmeta']=json.dumps(meta).encode()
+out=pathlib.Path('DENMILY_resource_pack_PearlGarden_v1.2.9.zip')
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for n,b in files.items():z.writestr(n,b)
 sha=hashlib.sha1(out.read_bytes()).hexdigest()
-pathlib.Path('RESOURCE_PACK_SHA1_v1.2.8.txt').write_text(sha+'  '+out.name+'\n')
+pathlib.Path('RESOURCE_PACK_SHA1_v1.2.9.txt').write_text(sha+'  '+out.name+'\n')
 print(sha)
